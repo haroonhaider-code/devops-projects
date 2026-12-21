@@ -1,0 +1,24 @@
+# Ingress routing a hostname to the web-app Service.
+# Replace the host with your own domain and make sure an ingress
+# controller (e.g. ingress-nginx) is installed in the cluster.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-app
+  namespace: devops-demo
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    # TODO: replace with your domain
+    - host: app.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-app
+                port:
+                  number: 80
