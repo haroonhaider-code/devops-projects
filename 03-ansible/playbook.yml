@@ -1,0 +1,53 @@
+---
+# Configure web servers: install Nginx and deploy a static site.
+# Usage: ansible-playbook -i inventory.ini playbook.yml
+- name: Configure web servers
+  hosts: webservers
+  become: true
+
+  vars:
+    site_root: /var/www/html
+    site_title: "Haroon Haider - DevOps Lab"
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Ensure web root exists
+      ansible.builtin.file:
+        path: "{{ site_root }}"
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: "0755"
+
+    - name: Deploy index page
+      ansible.builtin.copy:
+        dest: "{{ site_root }}/index.html"
+        owner: www-data
+        group: www-data
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>{{ site_title }}</title></head>
+          <body>
+            <h1>{{ site_title }}</h1>
+            <p>Served by {{ inventory_hostname }}, configured with Ansible.</p>
+          </body>
+          </html>
+      notify: Reload Nginx
+
+    - name: Ensure Nginx is enabled and running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
