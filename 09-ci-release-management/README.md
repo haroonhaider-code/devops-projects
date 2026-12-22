@@ -1,5 +1,7 @@
 # 09 — Automated Release Management (CI)
 
+[← All projects](../README.md)
+
 Continuous integration with proper release discipline: every merge to
 main is built, tested, versioned, and tagged automatically, so any
 build can be traced back to an exact commit.
@@ -9,6 +11,11 @@ build can be traced back to an exact commit.
 - `Jenkinsfile` — CI pipeline: checkout, build, unit tests, version
   stamp, artifact archive, Git tag on success.
 - `release.sh` — computes the next semantic version from the last tag.
+
+## Prerequisites
+
+- Jenkins with Git access to your repo
+- Permission for the pipeline to push tags back to the repo
 
 ## How it works
 

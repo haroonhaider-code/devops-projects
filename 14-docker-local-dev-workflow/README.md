@@ -1,5 +1,7 @@
 # 14 — Containerize with a Local Development Workflow
 
+[← All projects](../README.md)
+
 Project 04 containerized the app for deployment. This one makes Docker
 pleasant for daily development: code changes reload without rebuilding
 the image, and the database is one command away.
@@ -10,6 +12,13 @@ the image, and the database is one command away.
 - `docker-compose.override.yml` — dev-only changes Compose merges in
   automatically: source bind-mount, debug port, dev environment.
 - `.dockerignore` — keeps build context small and secrets out.
+- `Dockerfile` + `app/main.py` — a tiny placeholder app so the workflow
+  runs end to end; swap in your real stack and start command.
+
+## Prerequisites
+
+- Docker with the Compose plugin
+- Replace the placeholder database password in `docker-compose.yml` for anything beyond a local lab
 
 ## Daily workflow
 

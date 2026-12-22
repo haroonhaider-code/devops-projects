@@ -1,5 +1,7 @@
 # 01 — Lift & Shift Web App on AWS
 
+[← All projects](../README.md)
+
 Move a traditional multi-tier web application to AWS without re-architecting
 it first ("lift and shift"), then improve it step by step.
 
@@ -28,6 +30,19 @@ RDS MySQL (private)   S3 (static assets / uploads)
 - **Security groups** — ALB allows 80/443 from the internet; app servers
   allow traffic only from the ALB; RDS allows 3306 only from app servers.
 
+## Files
+
+- `security-groups.md` — the security-group layout for this architecture.
+- This README is the design and step-by-step lab guide; the AWS resources
+  are created in the console or with your IaC tool of choice (see
+  project 06 for the Terraform version of this pattern).
+
+## Prerequisites
+
+- An AWS sandbox account with a billing alarm set
+- A domain you control (for Route 53 + ACM), or use the ALB DNS name for the lab
+- Basic VPC, EC2, and RDS familiarity
+
 ## Steps
 
 1. Create a VPC with public and private subnets in two AZs, an internet
@@ -50,3 +65,7 @@ RDS MySQL (private)   S3 (static assets / uploads)
 - Lift and shift gets you running fast, but session storage and local
   file uploads must move to shared services (RDS/S3) before scaling out.
 - Tagging everything from day one makes cost tracking painless.
+
+## Cleanup & cost
+
+ALB, NAT gateway, RDS, and EC2 all bill hourly. When the lab is done, delete the Auto Scaling Group, load balancer, NAT gateway, RDS instance, and Elastic IPs, or the account keeps charging you for an idle stack.

@@ -1,8 +1,15 @@
 # 17 — AWS Security Best Practices
 
+[← All projects](../README.md)
+
 The security pass over everything built in this series: identity,
 network, data, and auditing. Written as a checklist I can re-run in a
 lab account, with a read-only audit script.
+
+## Prerequisites
+
+- AWS CLI configured with read-only credentials for the audit script
+- A sandbox account to practise on before auditing anything real
 
 ## Checklist
 
@@ -40,3 +47,7 @@ lab account, with a read-only audit script.
 - Security groups and IAM policies are code. Review them like code.
 - A billing alarm is a security control: a compromised account usually
   announces itself on the invoice first.
+
+## Cleanup & cost
+
+The audit script is read-only and creates nothing, so there is nothing to clean up. Fix findings in a sandbox first; never experiment with IAM or security groups on an account you depend on.

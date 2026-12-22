@@ -1,5 +1,7 @@
 # 03 — Ansible Configuration Management
 
+[← All projects](../README.md)
+
 Use Ansible to configure Linux web servers the same way every time:
 install Nginx, deploy a static site, and restart the service only when
 the configuration changes.
@@ -8,6 +10,12 @@ the configuration changes.
 
 - `playbook.yml` — installs Nginx, deploys the site, enables the service.
 - `inventory.ini` — example inventory (replace the hostnames/IPs).
+
+## Prerequisites
+
+- Ansible on your control machine
+- One or more Ubuntu/Debian target hosts reachable over SSH with keys
+- Sudo access on the targets
 
 ## Run it
 

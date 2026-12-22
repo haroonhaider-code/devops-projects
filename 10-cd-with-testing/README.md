@@ -1,5 +1,7 @@
 # 10 — Continuous Delivery with Software Testing
 
+[← All projects](../README.md)
+
 A delivery pipeline where automated tests gate every step: unit tests,
 integration tests against a throwaway database, a deploy to staging,
 smoke tests, then a human approval before production.
@@ -7,6 +9,11 @@ smoke tests, then a human approval before production.
 ## Files
 
 - `Jenkinsfile` — the full CD pipeline with test gates and rollback.
+
+## Prerequisites
+
+- Jenkins with Docker on the agent
+- A staging target and a production target you can afford to break in a lab
 
 ## Pipeline stages
 

@@ -1,5 +1,7 @@
 # 15 — Deploy a Java Web App on Kubernetes
 
+[← All projects](../README.md)
+
 Project 05 built the cluster pieces. This one deploys a real Java
 (Spring Boot style) application on it: ConfigMap for settings, Secret
 references for passwords, Actuator health probes, and JVM-aware
@@ -11,6 +13,11 @@ resource limits.
 - `deployment.yaml` — 2 replicas, probes, resources, env from
   ConfigMap and a Secret you create yourself.
 - `service.yaml` — ClusterIP Service on port 8080.
+
+## Prerequisites
+
+- A lab Kubernetes cluster and `kubectl`
+- Your own Java app image pushed to a registry you can pull from
 
 ## Apply it in a lab cluster
 

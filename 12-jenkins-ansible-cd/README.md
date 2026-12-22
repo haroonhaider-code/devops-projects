@@ -1,5 +1,7 @@
 # 12 — CI/CD with Jenkins + Ansible
 
+[← All projects](../README.md)
+
 Jenkins builds and tests; Ansible deploys. Splitting the jobs this way
 means the deploy logic is reusable from a laptop, not trapped inside
 a pipeline script.
@@ -10,6 +12,11 @@ a pipeline script.
 - `deploy.yml` — Ansible playbook that installs the new release and
   restarts the service, with a health check at the end.
 - `inventory.ini` — placeholder target host.
+
+## Prerequisites
+
+- Jenkins and Ansible on the control node
+- A target Linux host reachable over SSH with keys
 
 ## How it works
 

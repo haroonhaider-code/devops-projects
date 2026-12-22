@@ -1,5 +1,7 @@
 # 16 — Continuous Delivery: Docker Changes to Kubernetes Pods
 
+[← All projects](../README.md)
+
 Close the loop: a code push builds a Docker image, pushes it to a
 registry, and rolls it out to Kubernetes automatically, with the
 rollout verified before the pipeline goes green.
@@ -9,6 +11,13 @@ rollout verified before the pipeline goes green.
 - `Jenkinsfile` — build, push, deploy, verify rollout.
 - `kustomization.yaml` — Kustomize overlay that pins the image tag,
   so the deployed version is visible in Git.
+- `deployment.yaml` / `service.yaml` — the workload Kustomize renders;
+  replace the image and namespace placeholders before applying.
+
+## Prerequisites
+
+- Jenkins with Docker and `kubectl` access to a lab cluster
+- A container registry the cluster can pull from
 
 ## How it works
 

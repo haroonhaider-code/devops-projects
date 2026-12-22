@@ -1,5 +1,7 @@
 # 13 — Integrate CI Server with AWS Services
 
+[← All projects](../README.md)
+
 Connect Jenkins to AWS the safe way: push images to ECR and deploy to
 ECS using an IAM role with least-privilege permissions, instead of
 long-lived access keys pasted into job configs.
@@ -9,6 +11,11 @@ long-lived access keys pasted into job configs.
 - `Jenkinsfile` — build, push to ECR, update the ECS service.
 - `iam-policy.json` — least-privilege policy for the Jenkins role
   (placeholder account/region/repository).
+
+## Prerequisites
+
+- Jenkins running on EC2, or able to assume an IAM role
+- An ECR repository and an ECS service in a sandbox account
 
 ## How it works
 
@@ -27,3 +34,7 @@ long-lived access keys pasted into job configs.
   a high-value target; its permissions should be boring.
 - Tag images immutably (build number). `latest` in production makes
   "what changed?" unanswerable.
+
+## Cleanup & cost
+
+ECR storage and the ECS service keep billing while they exist. Scale the service to zero or delete it, and clear old images from ECR when the lab ends.

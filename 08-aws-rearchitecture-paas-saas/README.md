@@ -1,5 +1,7 @@
 # 08 — Re-architecture on AWS (PaaS & SaaS)
 
+[← All projects](../README.md)
+
 After lift and shift (project 01), re-architect the same web app using
 managed AWS services so there are fewer servers to patch and scale.
 This is a lab design exercise, not a deployed production system.
@@ -27,6 +29,12 @@ DynamoDB (data)   SQS (background jobs)   SES (email, SaaS)
 - `template.yaml` — a small AWS SAM starter template (API + Lambda +
   DynamoDB table) with placeholder names.
 
+## Prerequisites
+
+- An AWS sandbox account with a billing alarm set
+- AWS SAM CLI if you want to deploy `template.yaml`
+- Project 01 read first — this is the re-architecture of that app
+
 ## Steps to reproduce in a lab
 
 1. Deploy the SAM template in a sandbox account and call the API.
@@ -42,3 +50,7 @@ DynamoDB (data)   SQS (background jobs)   SES (email, SaaS)
   not the compute move.
 - "Serverless" still needs monitoring: CloudWatch alarms on Lambda
   errors and API 5xx are not optional.
+
+## Cleanup & cost
+
+Lambda, API Gateway, and DynamoDB on-demand are cheap at lab scale but not free forever. Delete the SAM stack (`sam delete`) and the S3/CloudFront pieces when you finish experimenting.

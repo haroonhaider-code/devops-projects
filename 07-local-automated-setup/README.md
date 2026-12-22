@@ -1,5 +1,7 @@
 # 07 — Automated Local Setup
 
+[← All projects](../README.md)
+
 Set up a fresh laptop or VM for DevOps work with one repeatable script,
 so the local environment matches what the pipeline and servers expect.
 This is the first topic of the series: gain confidence locally before
@@ -10,6 +12,11 @@ touching real servers.
 - `setup.sh` — checks and installs the base toolchain (Git, Java,
   Maven, Docker, kubectl, Ansible) on Ubuntu/Debian.
 - `Makefile` — short commands for the daily local workflow.
+
+## Prerequisites
+
+- Ubuntu or Debian (the script checks before installing anything)
+- Sudo access for the install step
 
 ## How it works
 

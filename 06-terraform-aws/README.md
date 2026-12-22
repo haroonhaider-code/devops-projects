@@ -1,5 +1,7 @@
 # 06 — Terraform AWS Infrastructure
 
+[← All projects](../README.md)
+
 Provision AWS infrastructure as code: a VPC, public subnet, internet
 gateway, security group, and an EC2 instance running Nginx.
 
@@ -8,6 +10,12 @@ gateway, security group, and an EC2 instance running Nginx.
 - `main.tf` — provider, VPC, subnet, IGW, route table, security group, EC2.
 - `variables.tf` — region, CIDRs, instance type, AMI, key pair, allowed SSH CIDR.
 - `outputs.tf` — instance public IP and URL.
+
+## Prerequisites
+
+- Terraform installed
+- An AWS sandbox account with credentials in your environment (never in `.tf` files)
+- A key pair created in the target region
 
 ## Run it
 
@@ -36,3 +44,7 @@ Destroy the lab when done: `terraform destroy`.
 - Variables with defaults for lab values, and no defaults for anything
   sensitive, keep plans safe and readable.
 - `terraform plan` before every apply catches surprise replacements.
+
+## Cleanup & cost
+
+Run `terraform destroy` when the lab is done and confirm in the console that the EC2 instance and VPC are gone. State files stay local and are git-ignored; never commit them.

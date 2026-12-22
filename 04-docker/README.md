@@ -1,5 +1,7 @@
 # 04 — Docker Containerization
 
+[← All projects](../README.md)
+
 Package a static website into a small Nginx container and run it with
 Docker Compose alongside a monitoring placeholder.
 
@@ -8,6 +10,14 @@ Docker Compose alongside a monitoring placeholder.
 - `Dockerfile` — builds the web image from `nginx:alpine`.
 - `docker-compose.yml` — runs the web service (and a commented-out
   Prometheus placeholder for monitoring).
+- `site/index.html` — a sample page so the image builds as-is; replace
+  it with your own site.
+- `.dockerignore` — keeps `.git`, logs, and env files out of the image.
+
+## Prerequisites
+
+- Docker with the Compose plugin
+- Nothing else — the sample site in `site/` builds as-is
 
 ## Run it
 
@@ -17,8 +27,8 @@ docker compose up -d --build
 docker compose down
 ```
 
-Put your static site files in a `site/` folder next to the Dockerfile
-(`site/index.html` at minimum) before building.
+The included `site/index.html` is a placeholder page. Replace the
+contents of `site/` with your own static site and rebuild.
 
 ## What I learned
 

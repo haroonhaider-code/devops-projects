@@ -1,7 +1,9 @@
-# 05 — Production Kubernetes Cluster
+# 05 — Kubernetes Cluster Deployment
 
-Deploy a web application to Kubernetes with the pieces a production
-setup needs: namespace isolation, replicated Deployment, Service,
+[← All projects](../README.md)
+
+Deploy a web application to Kubernetes with the pieces a
+production-style setup needs: namespace isolation, replicated Deployment, Service,
 Ingress, resource limits, and health probes.
 
 ## Files
@@ -9,6 +11,12 @@ Ingress, resource limits, and health probes.
 - `deployment.yaml` — namespace `devops-demo` + 3-replica Deployment.
 - `service.yaml` — ClusterIP Service in front of the pods.
 - `ingress.yaml` — Ingress routing a hostname to the Service.
+
+## Prerequisites
+
+- A lab Kubernetes cluster (kind, minikube, or a cloud sandbox)
+- `kubectl` configured for that cluster
+- An ingress controller if you want the Ingress to route traffic
 
 ## Apply it
 

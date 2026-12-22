@@ -1,11 +1,19 @@
 # 02 — Jenkins CI/CD Pipeline
 
+[← All projects](../README.md)
+
 A declarative Jenkins pipeline that checks out code, builds and tests it,
 builds a Docker image, pushes it to a registry, and deploys it.
 
 ## Files
 
 - `Jenkinsfile` — the full declarative pipeline.
+
+## Prerequisites
+
+- Jenkins with the Docker Pipeline plugin
+- Docker on the Jenkins agent
+- A container registry account and a Jenkins credential for it
 
 ## Pipeline stages
 
