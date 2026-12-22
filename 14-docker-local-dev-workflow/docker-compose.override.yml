@@ -1,0 +1,11 @@
+# Development-only overrides. Compose merges this automatically for
+# `docker compose up`; production uses -f docker-compose.yml alone.
+services:
+  app:
+    volumes:
+      - ./src:/app/src          # live code reload, dev only
+    ports:
+      - "5005:5005"             # debugger port, dev only
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: debug

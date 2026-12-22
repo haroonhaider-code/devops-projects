@@ -1,0 +1,55 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Version') {
+            steps {
+                script {
+                    env.RELEASE_VERSION = sh(
+                        script: './release.sh',
+                        returnStdout: true).trim()
+                    echo "Releasing ${env.RELEASE_VERSION}"
+                }
+            }
+        }
+        stage('Build') {
+            steps { sh 'mvn -q -DskipTests package' }
+        }
+        stage('Unit Tests') {
+            steps { sh 'mvn -q test' }
+        }
+        stage('Archive Artifact') {
+            steps {
+                sh "cp target/app.jar target/app-${env.RELEASE_VERSION}.jar"
+                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            }
+        }
+        stage('Tag Release') {
+            when { branch 'main' }
+            steps {
+                // Uses a Jenkins credential; never hard-code a token here.
+                withCredentials([usernamePassword(
+                        credentialsId: 'git-push-creds',
+                        usernameVariable: 'GIT_USER',
+                        passwordVariable: 'GIT_PASS')]) {
+                    sh '''
+                        git tag -a "$RELEASE_VERSION" -m "Release $RELEASE_VERSION"
+                        git push "https://$GIT_USER:$GIT_PASS@<git-host>/<owner>/<repo>.git" "$RELEASE_VERSION"
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        failure { echo 'CI failed - no tag was created.' }
+    }
+}

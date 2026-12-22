@@ -1,0 +1,9 @@
+# Replace every placeholder with your own lab values.
+aws_region: "<aws-region>"            # e.g. eu-central-1
+ami_id: "<ami-id>"                    # Ubuntu AMI for your region
+instance_type: t3.micro
+key_name: "<key-pair-name>"
+subnet_id: "<subnet-id>"
+vpc_id: "<vpc-id>"
+app_name: devops-lab-app
+allowed_ssh_cidr: "<your-public-ip>/32"   # never 0.0.0.0/0 for SSH

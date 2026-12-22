@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    environment {
+        AWS_REGION = '<aws-region>'
+        ECR_REPO = '<aws-account-id>.dkr.ecr.<aws-region>.amazonaws.com/<repo-name>'
+        ECS_CLUSTER = '<cluster-name>'
+        ECS_SERVICE = '<service-name>'
+        TAG = "${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Build & Test') {
+            steps {
+                checkout scm
+                sh 'mvn -q clean verify'
+            }
+        }
+        stage('Push to ECR') {
+            steps {
+                // Jenkins uses its IAM role here - no static AWS keys.
+                sh '''
+                    aws ecr get-login-password --region "$AWS_REGION" \
+                      | docker login --username AWS --password-stdin "$ECR_REPO"
+                    docker build -t "$ECR_REPO:$TAG" .
+                    docker push "$ECR_REPO:$TAG"
+                '''
+            }
+        }
+        stage('Deploy to ECS') {
+            steps {
+                sh '''
+                    aws ecs update-service --region "$AWS_REGION" \
+                      --cluster "$ECS_CLUSTER" --service "$ECS_SERVICE" \
+                      --force-new-deployment
+                    aws ecs wait services-stable --region "$AWS_REGION" \
+                      --cluster "$ECS_CLUSTER" --services "$ECS_SERVICE"
+                '''
+            }
+        }
+    }
+}

@@ -1,0 +1,50 @@
+---
+# Create a small AWS stack with Ansible (lab account, placeholders in vars.yml).
+- name: Provision lab web server on AWS
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: Security group - HTTP open, SSH only from my IP
+      amazon.aws.ec2_security_group:
+        name: "{{ app_name }}-sg"
+        description: Lab web server access
+        vpc_id: "{{ vpc_id }}"
+        region: "{{ aws_region }}"
+        rules:
+          - proto: tcp
+            ports: [80]
+            cidr_ip: 0.0.0.0/0
+          - proto: tcp
+            ports: [22]
+            cidr_ip: "{{ allowed_ssh_cidr }}"
+        tags:
+          Name: "{{ app_name }}-sg"
+          Project: devops-lab
+      register: sg
+
+    - name: EC2 instance (idempotent by exact_count + tag filter)
+      amazon.aws.ec2_instance:
+        name: "{{ app_name }}"
+        region: "{{ aws_region }}"
+        instance_type: "{{ instance_type }}"
+        image_id: "{{ ami_id }}"
+        key_name: "{{ key_name }}"
+        vpc_subnet_id: "{{ subnet_id }}"
+        security_group: "{{ sg.group_id }}"
+        exact_count: 1
+        filters:
+          "tag:Name": "{{ app_name }}"
+          instance-state-name: ["pending", "running"]
+        tags:
+          Name: "{{ app_name }}"
+          Project: devops-lab
+        wait: true
+      register: ec2
+
+    - name: Show how to reach the instance
+      ansible.builtin.debug:
+        msg: "Instance {{ ec2.instances[0].instance_id }} at {{ ec2.instances[0].public_ip_address }}"
